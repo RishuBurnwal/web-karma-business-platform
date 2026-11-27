@@ -1,0 +1,52 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+.output
+.vinxi
+.tanstack/**
+.nitro
+*.local
+
+# Secrets — never commit environment files with credentials
+.env
+.env.*
+!.env.example
+.env.*.tmp
+.ssh/
+rishu_rsa
+rishu_rsa.pub
+.ohmyagent/
+scripts/_tmp_set_mysql.py
+
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.verification/
+playwright-report/
+test-results/
+
+# Generated / local artifacts
+graphify-out/
+__pycache__/
+*.pyc

@@ -1,0 +1,21 @@
+# WebKarma live bridge (SiteGround)
+Options -Indexes
+DirectoryIndex index.php index.html
+RewriteEngine On
+
+# Source tree lives in docroot - deny non-web files (belt + braces)
+RewriteRule ^(\.env|\.env\.example|package(-lock)?\.json|tsconfig\.json|vite\.config\.ts|eslint\.config\.js|playwright\.config\.ts|import_business_data\.py|main\.py|README\.md|CLAUDE\.md|AGENT.*\.md|RETICLE\.md|WORKING_STATUS\.md|.*\.xlsx|.*\.docx|.*\.log)$ - [F,L,NC]
+RewriteRule ^(node_modules|src|tests|scripts|test-results|playwright-report|database|__pycache__|\.git|\.output)(/|$) - [F,L,NC]
+
+# Second layer of protection for hidden/project files
+<FilesMatch "^(\.env|\.env\.example|package(-lock)?\.json|tsconfig\.json|components\.json|skills-lock\.json)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(json|md|py|log|xlsx|docx|mjs)$">
+    Require all denied
+</FilesMatch>
+
+# Everything dynamic goes through the PHP bridge to the Node runtime
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
